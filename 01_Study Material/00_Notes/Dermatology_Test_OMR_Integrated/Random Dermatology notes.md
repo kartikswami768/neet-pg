@@ -41,7 +41,9 @@ In DIF → Linear along DEJ
 <center><mark style="background: #FFB86CA6;">SS</mark></center>
 <center>Desmoglein 3</center>
 <center><mark style="background: #FFB86CA6;">SB</mark></center>
+
 ## We cut the Desmoglein by an antibody
+
 ### Pemphigus Foliaceous
 - Antibodies against Desmoglein 1
 - Subcornea acantholysis → Subcorneal Blister

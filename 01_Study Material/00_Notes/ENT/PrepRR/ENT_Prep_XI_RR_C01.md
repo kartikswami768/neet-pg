@@ -1251,8 +1251,8 @@ D. Cochlear reserve
 
 # 5. Acoustic Neuroma
 
-- Benign tumour.
-- Arises from the internal auditory canal (IAC).
+- ==Benign tumour.==
+- ==Arises== from the internal auditory canal (IAC).
 - Extends toward the cerebellopontine angle (CPA).
 - Most common tumour of the CPA → acoustic neuroma (as stated in the source).
 - Accounts for approximately 80% of CPA tumours.

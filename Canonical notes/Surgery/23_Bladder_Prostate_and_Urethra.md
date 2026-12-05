@@ -276,13 +276,13 @@ D -->|Yes: T2 or beyond| F[Stage disease + plan definitive multimodal treatment]
 
 ### Intraperitoneal vs extraperitoneal rupture
 
-| Feature | **Intraperitoneal** | **Extraperitoneal** |
-|---|---|---|
-| Typical injury | Direct blow to **distended bladder dome** | **Pelvic fracture** with injury at base/lateral wall |
-| Urine path | Into peritoneal cavity | Into perivesical/retropubic tissues |
-| Clinical | Abdominal pain, peritonitis, poor urine output, pseudo-AKI from urine absorption | Pelvic trauma, suprapubic pain, inability to void, pelvic hematoma |
-| Imaging | **Retrograde CT cystography**: contrast outlines bowel/peritoneal space | Contrast extravasates around bladder in pelvis |
-| Treatment | Usually **surgical repair** + drainage | Many uncomplicated cases managed by **catheter drainage**, surgery for complex injury |
+| Feature        | **Intraperitoneal**                                                              | **Extraperitoneal**                                                                   |
+| -------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Typical injury | Direct blow to **distended bladder dome**                                        | **Pelvic fracture** with injury at base/lateral wall                                  |
+| Urine path     | Into peritoneal cavity                                                           | Into perivesical/retropubic tissues                                                   |
+| Clinical       | Abdominal pain, peritonitis, poor urine output, pseudo-AKI from urine absorption | Pelvic trauma, suprapubic pain, inability to void, pelvic hematoma                    |
+| Imaging        | **Retrograde CT cystography**: contrast outlines bowel/peritoneal space          | Contrast extravasates around bladder in pelvis                                        |
+| Treatment      | Usually **surgical repair** + drainage                                           | Many uncomplicated cases managed by **catheter drainage**, surgery for complex injury |
 
 - **Diagnostic distinction:** passive excreted contrast on routine CT may miss bladder rupture; bladder must be adequately filled with contrast via catheter for dedicated cystography when appropriate.
 - Worsening sepsis or associated bowel/bladder-neck injury changes treatment.
