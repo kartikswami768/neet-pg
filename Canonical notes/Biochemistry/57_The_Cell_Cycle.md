@@ -63,6 +63,8 @@ Transition through the cell cycle is driven by serine/threonine protein kinases 
 | **$S$ Phase** | **Cyclin A** | **CDK2** | Activates replication origins (pre-RC activation); drives DNA synthesis |
 | **$G_2 \rightarrow M$** | **Cyclin B** | **CDK1 (CDC2)** | Forms **Mitosis-Promoting Factor (MPF)**; drives nuclear envelope breakdown & spindle assembly |
 
+**Exam distinction — Rb phosphorylation state:** **Hypophosphorylated (underphosphorylated) Rb is active** and binds E2F, suppressing transcription of S-phase genes. **Hyperphosphorylated Rb is inactive** and releases E2F, permitting $G_1 \rightarrow S$ progression.
+
 ### Regulation of CDK Activity
 1. **Phosphorylation/Dephosphorylation:**
    * **CAK (CDK-Activating Kinase):** Phosphorylates thr-160 residue to activate CDK.
@@ -109,11 +111,21 @@ flowchart TD
 
 ## 4. Tumor Suppressor Genes and Oncogenes
 
+<<<<<<< HEAD
 | Category                       | Normal Function                                                                                | Mechanism of Activation/Loss                                     | Clinical Examples                                                                                                                  |
 | :----------------------------- | :--------------------------------------------------------------------------------------------- | :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
 | **$p53$ (Guardian of Genome)** | Transcription factor ==triggering $p21$ (growth arrest), DNA repair, or Bax/Puma (apoptosis)== | Loss-of-function mutation on chromosome 17p                      | **Li-Fraumeni Syndrome** (sarcomas, breast, brain, adrenal cancers); present in $>50\%$ human tumors                               |
 | **$Rb$ (Retinoblastoma)**      | $E2F$ sequestration; negative regulator of $G_1 \rightarrow S$                                 | ==Two-hit loss of 13q14==                                        | **Retinoblastoma** (leukocoria), ==**Osteosarcoma**==                                                                              |
 | **Proto-Oncogenes**            | Promote normal cell growth/proliferation                                                       | Gain-of-function point mutation, amplification, or translocation | **Ras** (GTPase), **Myc** (==translocation $t(8;14)$ in Burkitt lymphoma==), **HER2/neu** ($ERBB2$ amplification in breast cancer) |
+=======
+| Category | Normal Function | Mechanism of Activation/Loss | Clinical Examples |
+| :--- | :--- | :--- | :--- |
+| **$p53$ (Guardian of Genome)** | Transcription factor triggering $p21$ (growth arrest), DNA repair, or Bax/Puma (apoptosis) | Loss-of-function mutation on chromosome 17p | **Li-Fraumeni Syndrome** (sarcomas, breast, brain, adrenal cancers); present in $>50\%$ human tumors |
+| **$Rb$ (Retinoblastoma)** | $E2F$ sequestration; negative regulator of $G_1 \rightarrow S$ | Two-hit loss of 13q14 | **Retinoblastoma** (leukocoria), **Osteosarcoma** |
+| **Proto-Oncogenes** | Promote cell growth, proliferation, or survival | Gain-of-function point mutation, amplification, or translocation | **RAS** (small GTPase), **MYC** ($t(8;14)$ in Burkitt lymphoma), **HER2/neu** ($ERBB2$ amplification in breast cancer), **Cyclin D1** ($CCND1$; $t(11;14)$ in mantle cell lymphoma), **BCL2** ($t(14;18)$ in follicular lymphoma; anti-apoptotic) |
+
+**RAS activation mechanism:** Normal RAS cycles between an inactive GDP-bound state and an active GTP-bound state. Its intrinsic GTPase activity, accelerated by GTPase-activating proteins (GAPs), hydrolyses GTP to GDP and switches RAS off. Oncogenic RAS mutations impair GTP hydrolysis or GAP-mediated inactivation, leaving RAS predominantly GTP-bound and sustaining downstream **RAF–MEK–ERK (MAPK)** and **PI3K–AKT** signalling.
+>>>>>>> origin/main
 
 ---
 
@@ -132,6 +144,20 @@ flowchart TD
   E --> H[Apoptosis]
 ```
 
+### Caspases and the BCL-2 Family
+
+* **Initiator caspases:** **Caspase-9** (intrinsic/mitochondrial pathway) and **caspase-8** (extrinsic/death-receptor pathway).
+* **Executioner caspases:** **Caspase-3, -6 and -7**; caspase-3 is the major executioner commonly emphasized in exam questions.
+* The **BCL-2 protein family** regulates mitochondrial outer-membrane permeabilization (**MOMP**), a key control point in intrinsic apoptosis.
+
+| Functional Group | Key Members | Action |
+| :--- | :--- | :--- |
+| **Anti-apoptotic** | **BCL-2, BCL-XL, MCL-1** (also BCL-W) | Inhibit BAX/BAK and prevent MOMP and cytochrome c release |
+| **Pro-apoptotic effectors** | **BAX, BAK** | Oligomerize in the outer mitochondrial membrane, forming pores that permit cytochrome c release |
+| **BH3-only pro-apoptotic proteins** | **BAD, BID, BIM, PUMA, NOXA** | Sense cellular stress; neutralize anti-apoptotic proteins and/or activate BAX/BAK |
+
+**p53 connection:** Following severe DNA damage, p53 can increase expression of pro-apoptotic proteins such as **BAX, PUMA and NOXA**. If damage cannot be repaired, BAX/BAK-mediated MOMP releases cytochrome c and activates the intrinsic caspase cascade. **BCL-2 overexpression blocks this mitochondrial release step.**
+
 ### Key Differences: Apoptosis vs. Necrosis
 
 | Feature | Apoptosis | Necrosis |
@@ -141,6 +167,16 @@ flowchart TD
 | **Chromatin** | Internucleosomal DNA fragmentation ($180–200\text{ bp}$ ladder on agarose gel) | Smear pattern of random DNA degradation |
 | **Inflammation** | **Absent** (phagocytosis by macrophages via phosphatidylserine exposure) | **Present** (pro-inflammatory cellular contents released) |
 
+### Other Regulated Cell-Death Pathways
+
+| Pathway | Key Mediators | Defining Feature / Exam Clue |
+| :--- | :--- | :--- |
+| **Pyroptosis** | **Caspase-1** (canonical); **caspase-4/5** (noncanonical in humans); **gasdermin D** | Inflammatory, lytic cell death. Gasdermin D forms membrane pores; inflammasome-associated caspase-1 also promotes IL-1β and IL-18 maturation. |
+| **Necroptosis** | **RIPK1, RIPK3, MLKL** | Regulated, necrosis-like membrane-disruptive death. RIPK3 phosphorylates MLKL, which oligomerizes at membranes; caspase-independent. |
+| **Ferroptosis** | Iron, lipid peroxides, **GPX4** | Iron-dependent lipid peroxidation; failure of the glutathione–GPX4 antioxidant defence permits toxic lipid-peroxide accumulation. Caspase-independent. |
+
+**Exam distinction:** **Apoptosis and pyroptosis are caspase-dependent.** Pyroptosis is inflammatory and lytic, whereas classical apoptosis is non-lytic and typically non-inflammatory. **Necroptosis and ferroptosis are caspase-independent** forms of regulated cell death.
+
 ---
 
 ## High-Yield NEET PG / INI-CET Clinical Facts
@@ -148,7 +184,13 @@ flowchart TD
 * **E7 Protein of HPV:** Binds and inactivates $Rb$.
 * **E6 Protein of HPV:** Binds and targets $p53$ for ubiquitin-mediated proteasomal degradation.
 * **Flow Cytometry / DNA Content:** $G_1/G_0$ cells have 2C DNA content, S-phase cells range from 2C to 4C, and $G_2/M$ cells have 4C DNA content. These are DNA-content (C-value) descriptions; ploidy remains 2n in ordinary diploid somatic cells before anaphase.
+<<<<<<< HEAD
 * ==**Bcl-2 Overexpression:** $t(14;18)$ translocation in **Follicular Lymphoma** places $BCL2$ under the heavy-chain Ig promoter, blocking cytochrome c release and preventing apoptosis.==
+=======
+* **BCL-2 Overexpression:** $t(14;18)(q32;q21)$ in **Follicular Lymphoma** places $BCL2$ under the immunoglobulin heavy-chain ($IgH$) enhancer, causing anti-apoptotic BCL-2 overexpression and preventing cytochrome c release.
+* **Cyclin D1 Overexpression:** $t(11;14)(q13;q32)$ in **Mantle Cell Lymphoma** places $CCND1$ under the $IgH$ regulatory region, increasing Cyclin D1 and accelerating the $G_1 \rightarrow S$ transition.
+* **Translocation recall:** $t(8;14)$ → **MYC** → Burkitt lymphoma; $t(14;18)$ → **BCL2** → follicular lymphoma; $t(11;14)$ → **CCND1/Cyclin D1** → mantle cell lymphoma.
+>>>>>>> origin/main
 
 ---
 
