@@ -111,13 +111,11 @@ flowchart TD
 
 ## 4. Tumor Suppressor Genes and Oncogenes
 
-<<<<<<< HEAD
 | Category                       | Normal Function                                                                                | Mechanism of Activation/Loss                                     | Clinical Examples                                                                                                                  |
 | :----------------------------- | :--------------------------------------------------------------------------------------------- | :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
 | **$p53$ (Guardian of Genome)** | Transcription factor ==triggering $p21$ (growth arrest), DNA repair, or Bax/Puma (apoptosis)== | Loss-of-function mutation on chromosome 17p                      | **Li-Fraumeni Syndrome** (sarcomas, breast, brain, adrenal cancers); present in $>50\%$ human tumors                               |
 | **$Rb$ (Retinoblastoma)**      | $E2F$ sequestration; negative regulator of $G_1 \rightarrow S$                                 | ==Two-hit loss of 13q14==                                        | **Retinoblastoma** (leukocoria), ==**Osteosarcoma**==                                                                              |
 | **Proto-Oncogenes**            | Promote normal cell growth/proliferation                                                       | Gain-of-function point mutation, amplification, or translocation | **Ras** (GTPase), **Myc** (==translocation $t(8;14)$ in Burkitt lymphoma==), **HER2/neu** ($ERBB2$ amplification in breast cancer) |
-=======
 | Category | Normal Function | Mechanism of Activation/Loss | Clinical Examples |
 | :--- | :--- | :--- | :--- |
 | **$p53$ (Guardian of Genome)** | Transcription factor triggering $p21$ (growth arrest), DNA repair, or Bax/Puma (apoptosis) | Loss-of-function mutation on chromosome 17p | **Li-Fraumeni Syndrome** (sarcomas, breast, brain, adrenal cancers); present in $>50\%$ human tumors |
@@ -125,7 +123,6 @@ flowchart TD
 | **Proto-Oncogenes** | Promote cell growth, proliferation, or survival | Gain-of-function point mutation, amplification, or translocation | **RAS** (small GTPase), **MYC** ($t(8;14)$ in Burkitt lymphoma), **HER2/neu** ($ERBB2$ amplification in breast cancer), **Cyclin D1** ($CCND1$; $t(11;14)$ in mantle cell lymphoma), **BCL2** ($t(14;18)$ in follicular lymphoma; anti-apoptotic) |
 
 **RAS activation mechanism:** Normal RAS cycles between an inactive GDP-bound state and an active GTP-bound state. Its intrinsic GTPase activity, accelerated by GTPase-activating proteins (GAPs), hydrolyses GTP to GDP and switches RAS off. Oncogenic RAS mutations impair GTP hydrolysis or GAP-mediated inactivation, leaving RAS predominantly GTP-bound and sustaining downstream **RAF–MEK–ERK (MAPK)** and **PI3K–AKT** signalling.
->>>>>>> origin/main
 
 ---
 
@@ -184,13 +181,10 @@ flowchart TD
 * **E7 Protein of HPV:** Binds and inactivates $Rb$.
 * **E6 Protein of HPV:** Binds and targets $p53$ for ubiquitin-mediated proteasomal degradation.
 * **Flow Cytometry / DNA Content:** $G_1/G_0$ cells have 2C DNA content, S-phase cells range from 2C to 4C, and $G_2/M$ cells have 4C DNA content. These are DNA-content (C-value) descriptions; ploidy remains 2n in ordinary diploid somatic cells before anaphase.
-<<<<<<< HEAD
 * ==**Bcl-2 Overexpression:** $t(14;18)$ translocation in **Follicular Lymphoma** places $BCL2$ under the heavy-chain Ig promoter, blocking cytochrome c release and preventing apoptosis.==
-=======
 * **BCL-2 Overexpression:** $t(14;18)(q32;q21)$ in **Follicular Lymphoma** places $BCL2$ under the immunoglobulin heavy-chain ($IgH$) enhancer, causing anti-apoptotic BCL-2 overexpression and preventing cytochrome c release.
 * **Cyclin D1 Overexpression:** $t(11;14)(q13;q32)$ in **Mantle Cell Lymphoma** places $CCND1$ under the $IgH$ regulatory region, increasing Cyclin D1 and accelerating the $G_1 \rightarrow S$ transition.
 * **Translocation recall:** $t(8;14)$ → **MYC** → Burkitt lymphoma; $t(14;18)$ → **BCL2** → follicular lymphoma; $t(11;14)$ → **CCND1/Cyclin D1** → mantle cell lymphoma.
->>>>>>> origin/main
 
 ---
 
