@@ -92,7 +92,11 @@ flowchart TD
 ```
 
 1. **$G_1/S$ Checkpoint (Restriction Point / R-Point):**
-   * *Mechanism:* Unphosphorylated $Rb$ binds and sequesters the $E2F$ transcription factor. Mitogenic growth factors induce **Cyclin D**, which complex with **CDK4/6** to partially phosphorylate $Rb$. **Cyclin E-CDK2** then hyperphosphorylates $Rb$, releasing active $E2F$. $E2F$ transactivates genes for $S$-phase entry (DNA Polymerase $\alpha$, Thymidine kinase, DHFR).
+   * *Mechanism:* 
+	   * Unphosphorylated $Rb$ binds and sequesters the $E2F$ transcription factor. 
+	   * Mitogenic growth factors induce **Cyclin D**, which complex with **CDK4/6** to partially phosphorylate $Rb$. 
+	   * **Cyclin E-CDK2** then hyperphosphorylates $Rb$, releasing active $E2F$. 
+	   * $E2F$ transactivates genes for $S$-phase entry (DNA Polymerase $\alpha$, Thymidine kinase, DHFR).
    * *DNA Damage Response:* $p53$ is stabilized by ATM/ATR phosphorylation, transactivating $p21$, which arrests the cycle in $G_1$.
 2. **$G_2/M$ Checkpoint:**
    * *Mechanism:* Prevents mitotic entry in the presence of uncorrected DNA damage or incomplete DNA replication.
@@ -105,11 +109,11 @@ flowchart TD
 
 ## 4. Tumor Suppressor Genes and Oncogenes
 
-| Category | Normal Function | Mechanism of Activation/Loss | Clinical Examples |
-| :--- | :--- | :--- | :--- |
-| **$p53$ (Guardian of Genome)** | Transcription factor triggering $p21$ (growth arrest), DNA repair, or Bax/Puma (apoptosis) | Loss-of-function mutation on chromosome 17p | **Li-Fraumeni Syndrome** (sarcomas, breast, brain, adrenal cancers); present in $>50\%$ human tumors |
-| **$Rb$ (Retinoblastoma)** | $E2F$ sequestration; negative regulator of $G_1 \rightarrow S$ | Two-hit loss of 13q14 | **Retinoblastoma** (leukocoria), **Osteosarcoma** |
-| **Proto-Oncogenes** | Promote normal cell growth/proliferation | Gain-of-function point mutation, amplification, or translocation | **Ras** (GTPase), **Myc** (translocation $t(8;14)$ in Burkitt lymphoma), **HER2/neu** ($ERBB2$ amplification in breast cancer) |
+| Category                       | Normal Function                                                                                | Mechanism of Activation/Loss                                     | Clinical Examples                                                                                                                  |
+| :----------------------------- | :--------------------------------------------------------------------------------------------- | :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| **$p53$ (Guardian of Genome)** | Transcription factor ==triggering $p21$ (growth arrest), DNA repair, or Bax/Puma (apoptosis)== | Loss-of-function mutation on chromosome 17p                      | **Li-Fraumeni Syndrome** (sarcomas, breast, brain, adrenal cancers); present in $>50\%$ human tumors                               |
+| **$Rb$ (Retinoblastoma)**      | $E2F$ sequestration; negative regulator of $G_1 \rightarrow S$                                 | ==Two-hit loss of 13q14==                                        | **Retinoblastoma** (leukocoria), ==**Osteosarcoma**==                                                                              |
+| **Proto-Oncogenes**            | Promote normal cell growth/proliferation                                                       | Gain-of-function point mutation, amplification, or translocation | **Ras** (GTPase), **Myc** (==translocation $t(8;14)$ in Burkitt lymphoma==), **HER2/neu** ($ERBB2$ amplification in breast cancer) |
 
 ---
 
@@ -144,7 +148,7 @@ flowchart TD
 * **E7 Protein of HPV:** Binds and inactivates $Rb$.
 * **E6 Protein of HPV:** Binds and targets $p53$ for ubiquitin-mediated proteasomal degradation.
 * **Flow Cytometry / DNA Content:** $G_1/G_0$ cells have 2C DNA content, S-phase cells range from 2C to 4C, and $G_2/M$ cells have 4C DNA content. These are DNA-content (C-value) descriptions; ploidy remains 2n in ordinary diploid somatic cells before anaphase.
-* **Bcl-2 Overexpression:** $t(14;18)$ translocation in **Follicular Lymphoma** places $BCL2$ under the heavy-chain Ig promoter, blocking cytochrome c release and preventing apoptosis.
+* ==**Bcl-2 Overexpression:** $t(14;18)$ translocation in **Follicular Lymphoma** places $BCL2$ under the heavy-chain Ig promoter, blocking cytochrome c release and preventing apoptosis.==
 
 ---
 
