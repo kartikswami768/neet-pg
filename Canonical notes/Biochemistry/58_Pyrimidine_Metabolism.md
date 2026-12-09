@@ -51,8 +51,8 @@ flowchart TD
    * **Dihydroorotase** closes the ring to form Dihydroorotate.
 4. **Oxidation:**
    * **Dihydroorotate Dehydrogenase** oxidizes dihydroorotate to **Orotate**.
-   * *Unique Feature:* This is the **only mitochondrial enzyme** in pyrimidine de novo synthesis (located on the inner mitochondrial membrane). Target of the disease-modifying antirheumatic drug **Leflunomide**.
-5. **Conversion to UMP by UMP Synthase:**
+   * *Unique Feature:* This is the **only mitochondrial enzyme** in pyrimidine de novo synthesis (located on the inner mitochondrial membrane). ==Target of the disease-modifying antirheumatic drug **Leflunomide**.==
+1. **Conversion to UMP by UMP Synthase:**
    * A single bifunctional cytosolic polypeptide enzyme **UMP Synthase** contains two catalytic domains:
      1. *Orotate Phosphoribosyltransferase:* Transfers orotate onto PRPP to yield **OMP**.
      2. *Orotidylate Decarboxylase:* Decarboxylates OMP to yield **UMP**.
@@ -61,13 +61,13 @@ flowchart TD
 
 ## 2. Comparison: CPS-I vs. CPS-II
 
-| Parameter | CPS-I | CPS-II |
-| :--- | :--- | :--- |
-| **Metabolic Pathway** | **Urea Cycle** | **De Novo Pyrimidine Synthesis** |
-| **Subcellular Location** | Mitochondria | Cytosol |
-| **Nitrogen Source** | Free Ammonium ($\text{NH}_4^+$) | Amide nitrogen of **Glutamine** |
-| **Allosteric Activator** | **$N$-Acetylglutamate (NAG)** | **PRPP**, **ATP** |
-| **Allosteric Inhibitor** | None significant | **UTP** |
+| Parameter                | CPS-I                           | CPS-II                           |
+| :----------------------- | :------------------------------ | :------------------------------- |
+| **Metabolic Pathway**    | **Urea Cycle**                  | **De Novo Pyrimidine Synthesis** |
+| **Subcellular Location** | Mitochondria                    | ==Cytosol==                          |
+| **Nitrogen Source**      | Free Ammonium ($\text{NH}_4^+$) | Amide nitrogen of ==**Glutamine**==  |
+| **Allosteric Activator** | **$N$-Acetylglutamate (NAG)**   | **PRPP**, **ATP**                |
+| **Allosteric Inhibitor** | None significant                | **UTP**                          |
 
 ---
 
