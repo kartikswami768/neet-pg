@@ -102,6 +102,7 @@ flowchart TD
   2. **Mental Retardation**, choreoathetosis, and spasticity.
   3. **Compulsive Self-Mutilation** (biting of lips and fingers).
   4. Orange "sand-like" sodium urate crystals in diapers causing nephrolithiasis.
+  5. Macrocytosis (bone marrow involvement)
 
 ### B. Adenosine Deaminase (ADA) Deficiency (Autosomal Recessive)
 * **Pathophysiology:** Absence of ADA causes accumulation of adenosine and $dATP$. High $dATP$ toxic levels inhibit **Ribonucleotide Reductase**, preventing DNA synthesis in proliferating lymphocytes.
