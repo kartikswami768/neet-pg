@@ -103,7 +103,7 @@ flowchart TD
 
 The salvage pathway recycles free purine bases released during nucleic-acid breakdown. It is especially important in the **brain**, which has limited capacity for de novo purine synthesis. Bone marrow also has a high nucleotide demand because its cells divide rapidly.
 
-$$\\text{Free purine base} + \\text{PRPP} \\rightarrow \\text{Purine nucleotide} + PP_i$$
+$$\text{Free purine base} + \text{PRPP} \rightarrow \text{Purine nucleotide} + PP_i$$
 
 | Enzyme | Reaction catalyzed | Clinical significance |
 | :--- | :--- | :--- |
@@ -130,21 +130,21 @@ $$\\text{Free purine base} + \\text{PRPP} \\rightarrow \\text{Purine nucleotide}
 
 ## 3. Degradation of Purines to Uric Acid
 
-Purine nucleotides are degraded to the end-product **uric acid** in humans. Humans lack functional uricase, so they cannot convert uric acid into the more soluble allantoin.
+Purine nucleotides are degraded to the end-product **uric acid** in humans. Humans lack functional uricase because of evolutionary gene inactivation, so uric acid cannot be converted into the more soluble allantoin.
 
 ### Adenine-derived pathway
 
-$$\\text{AMP} \\xrightarrow{\\text{5′-nucleotidase}} \\text{Adenosine} \\xrightarrow{\\text{ADA}} \\text{Inosine} \\xrightarrow{\\text{PNP}} \\text{Hypoxanthine}$$
+$$\text{AMP} \xrightarrow{\text{5′-nucleotidase}} \text{Adenosine} \xrightarrow{\text{ADA}} \text{Inosine} \xrightarrow{\text{PNP}} \text{Hypoxanthine}$$
 
 An alternative route is **AMP → IMP** (AMP deaminase), followed by **IMP → inosine** (5′-nucleotidase). Both routes reach inosine and then hypoxanthine.
 
 ### Guanine-derived pathway
 
-$$\\text{GMP} \\xrightarrow{\\text{5′-nucleotidase}} \\text{Guanosine} \\xrightarrow{\\text{PNP}} \\text{Guanine} \\xrightarrow{\\text{Guanine deaminase}} \\text{Xanthine}$$
+$$\text{GMP} \xrightarrow{\text{5′-nucleotidase}} \text{Guanosine} \xrightarrow{\text{PNP}} \text{Guanine} \xrightarrow{\text{Guanine deaminase}} \text{Xanthine}$$
 
 ### Common final pathway
 
-$$\\text{Hypoxanthine} \\xrightarrow{\\text{Xanthine oxidase}} \\text{Xanthine} \\xrightarrow{\\text{Xanthine oxidase}} \\mathbf{\\text{Uric acid}}$$
+$$\text{Hypoxanthine} \xrightarrow{\text{Xanthine oxidase}} \text{Xanthine} \xrightarrow{\text{Xanthine oxidase}} \mathbf{\text{Uric acid}}$$
 
 ```mermaid
 flowchart TD
@@ -233,7 +233,7 @@ flowchart TD
   3. Excess dATP allosterically inhibits **ribonucleotide reductase**.
   4. Ribonucleotide reductase normally converts ribonucleotides into deoxyribonucleotides needed for DNA synthesis. Its inhibition disrupts the supply/balance of DNA building blocks.
   5. Developing lymphocytes are especially sensitive → severe combined immunodeficiency.
-* **Clinical manifestation:** ADA deficiency causes **SCID**, classically with profound T-, B- and NK-cell lymphopenia (**T⁻B⁻NK⁻** phenotype), recurrent severe infections and failure to thrive.
+* **Clinical manifestation:** ADA deficiency accounts for approximately **15–20% of SCID** in some estimates. The classic phenotype has profound T-, B- and NK-cell lymphopenia (**T⁻B⁻NK⁻**), recurrent severe infections and failure to thrive.
 
 > [!question]- Why does ADA deficiency cause immunodeficiency?
 > - The key toxic molecule is **dATP**, formed from accumulated deoxyadenosine. AMP accumulation is not the main explanation.
@@ -251,7 +251,7 @@ Defined by serum urate above its approximate saturation threshold of **6.8 mg/dL
   * *Overproduction (~10% of cases):* Tumor lysis syndrome, psoriasis, Lesch-Nyhan syndrome, PRPP synthetase superactivity.
 * **Pharmacotherapy:**
   * *Acute gout:* NSAIDs (e.g., indomethacin), colchicine (inhibits neutrophil microtubule polymerisation), glucocorticoids.
-  * *Chronic urate-lowering therapy:* **Allopurinol** and **febuxostat** (xanthine oxidoreductase inhibitors); **probenecid** (uricosuric agent that inhibits URAT1-mediated urate reabsorption); **pegloticase** (recombinant uricase converting uric acid to more soluble allantoin).
+  * *Chronic urate-lowering therapy:* **Allopurinol** (converted to oxypurinol, a long-acting inhibitor) and **febuxostat** (both xanthine oxidoreductase inhibitors); **probenecid** (uricosuric agent that inhibits URAT1-mediated urate reabsorption); **pegloticase** (recombinant uricase converting uric acid to more soluble allantoin).
 
 ---
 
