@@ -49,7 +49,7 @@ flowchart TD
 > - PRPP is also used in pyrimidine synthesis; it is not exclusive to purines.
 
 > [!question]- How is the purine ring actually built?
-> 1. **PRPP + glutamine** → 5-phosphoribosylamine. This is the first committed step; glutamine supplies **N9**.
+> 1. **PRPP + glutamine** → 5-phosphoribosylamine. This is the first committed and major regulatory/rate-limiting step; glutamine supplies **N9**.
 > 2. **Glycine** is added, contributing C4, C5 and N7.
 > 3. **N¹⁰-formyl-THF** contributes C8.
 > 4. A second glutamine contributes N3. The **five-membered imidazole ring closes first**.
@@ -122,7 +122,7 @@ $$\text{Free purine base} + \text{PRPP} \rightarrow \text{Purine nucleotide} + P
 > - Thus, hypoxanthine + PRPP gives IMP + PPᵢ, and guanine + PRPP gives GMP + PPᵢ.
 
 > [!question]- Does APRT deficiency cause a disease too?
-> - Yes. When adenine cannot be salvaged to AMP, it is diverted into oxidation by xanthine oxidoreductase, producing **2,8-dihydroxyadenine (DHA)**.
+> - Yes. When adenine cannot be salvaged to AMP, it is diverted into oxidation by xanthine oxidoreductase (via 8-hydroxyadenine), producing **2,8-dihydroxyadenine (DHA)**.
 > - DHA is poorly soluble, so it forms urinary crystals and stones and can cause crystal-induced kidney injury.
 > - **Allopurinol or febuxostat** reduces DHA production by inhibiting xanthine oxidoreductase.
 
@@ -217,7 +217,7 @@ flowchart TD
 > - It does not usually represent global bone-marrow failure; white-cell and platelet counts are generally preserved.
 > - The precise mechanism is not established. Reduced purine availability has been proposed, but it has **not** been proven to explain the macrocytosis.
 
-> [!exam]- Kelley-Seegmiller syndrome
+> [!important]- Kelley-Seegmiller syndrome
 > - **Partial HGPRT deficiency** causes hyperuricemia and gout.
 > - The severe neurological and self-injurious features of classic Lesch-Nyhan syndrome are usually absent or much milder.
 
