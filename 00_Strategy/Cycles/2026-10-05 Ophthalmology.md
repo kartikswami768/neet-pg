@@ -3,7 +3,7 @@ type: study-cycle
 subject: Ophthalmology
 test_date: 2026-10-10
 cycle_start: 2026-10-05
-status: active
+status: inactive
 exam_window: 2026-10-10
 ---
 

@@ -6,34 +6,31 @@ cssclasses:
 
 # NEET-PG Command Center
 
-> **Purpose:** know what matters now, execute the current cycle, catch anything slipping, and keep the wider syllabus moving.
-
----
-
 ## Control Panel
 
 ~~~dataviewjs
 const root = dv.el("div", "");
 root.style.display = "flex";
 root.style.flexDirection = "column";
-root.style.gap = "14px";
+root.style.gap = "12px";
 
 const grid = document.createElement("div");
 grid.style.display = "grid";
-grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(220px, 1fr))";
-grid.style.gap = "12px";
+grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(230px, 1fr))";
+grid.style.gap = "10px";
 root.appendChild(grid);
 
 const action = (target, label) => {
   const button = document.createElement("button");
   button.textContent = label;
   button.type = "button";
-  button.style.marginTop = "10px";
-  button.style.padding = "7px 11px";
-  button.style.borderRadius = "8px";
+  button.style.marginTop = "8px";
+  button.style.padding = "5px 10px";
+  button.style.borderRadius = "7px";
   button.style.border = "1px solid var(--background-modifier-border)";
   button.style.background = "var(--background-primary)";
   button.style.color = "var(--text-normal)";
+  button.style.fontSize = "0.82em";
   button.style.cursor = "pointer";
   button.addEventListener("click", () => {
     app.workspace.openLinkText(target, dv.current().file.path, false);
@@ -41,59 +38,96 @@ const action = (target, label) => {
   return button;
 };
 
-const card = ({tone, kicker, value, meta, detail, buttons = []}) => {
+const barEl = (label, pct, color, rightText, dashed = false) => {
+  const row = document.createElement("div");
+  row.style.display = "flex";
+  row.style.alignItems = "center";
+  row.style.gap = "8px";
+  row.style.marginTop = "6px";
+  row.style.fontSize = "0.78em";
+
+  const lbl = document.createElement("span");
+  lbl.textContent = label;
+  lbl.style.minWidth = "46px";
+  lbl.style.opacity = "0.75";
+
+  const track = document.createElement("div");
+  track.style.flex = "1";
+  track.style.height = "8px";
+  track.style.borderRadius = "999px";
+  track.style.background = "var(--background-modifier-border)";
+  track.style.overflow = "hidden";
+
+  const fill = document.createElement("div");
+  fill.style.height = "100%";
+  fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+  fill.style.borderRadius = "999px";
+  fill.style.background = dashed
+    ? `repeating-linear-gradient(90deg, ${color} 0 6px, transparent 6px 8px)`
+    : color;
+  track.appendChild(fill);
+
+  const val = document.createElement("span");
+  val.textContent = rightText;
+  val.style.fontFamily = "var(--font-monospace)";
+  val.style.whiteSpace = "nowrap";
+  val.style.opacity = "0.88";
+
+  row.appendChild(lbl);
+  row.appendChild(track);
+  row.appendChild(val);
+  return row;
+};
+
+const card = ({tone, kicker, value, meta, detail, bars = [], buttons = []}) => {
   const el = document.createElement("div");
   el.style.border = "1px solid var(--background-modifier-border)";
   el.style.borderLeft = "5px solid " + tone;
-  el.style.borderRadius = "12px";
-  el.style.padding = "14px 15px";
+  el.style.borderRadius = "10px";
+  el.style.padding = "12px 14px";
   el.style.background = "var(--background-primary-alt)";
-  el.style.minHeight = "125px";
-  el.style.boxShadow = "0 2px 8px rgba(0,0,0,0.05)";
 
   const k = document.createElement("div");
   k.textContent = kicker;
-  k.style.fontSize = "0.72em";
+  k.style.fontSize = "0.7em";
   k.style.fontWeight = "700";
   k.style.letterSpacing = "0.08em";
   k.style.textTransform = "uppercase";
-  k.style.opacity = "0.7";
+  k.style.opacity = "0.68";
+  el.appendChild(k);
 
   const v = document.createElement("div");
   v.textContent = value;
-  v.style.fontSize = "1.25em";
+  v.style.fontSize = "1.18em";
   v.style.fontWeight = "750";
-  v.style.marginTop = "5px";
-
-  const m = document.createElement("div");
-  m.textContent = meta;
-  m.style.marginTop = "4px";
-  m.style.fontSize = "0.88em";
-  m.style.opacity = "0.8";
-
-  el.appendChild(k);
+  v.style.marginTop = "4px";
   el.appendChild(v);
-  el.appendChild(m);
+
+  if (meta) {
+    const m = document.createElement("div");
+    m.textContent = meta;
+    m.style.marginTop = "4px";
+    m.style.fontSize = "0.82em";
+    m.style.opacity = "0.8";
+    el.appendChild(m);
+  }
+
+  for (const b of bars) el.appendChild(b);
 
   if (detail) {
     const d = document.createElement("div");
     d.textContent = detail;
-    d.style.marginTop = "8px";
-    d.style.fontSize = "0.82em";
-    d.style.lineHeight = "1.35";
+    d.style.marginTop = "7px";
+    d.style.fontSize = "0.78em";
     d.style.opacity = "0.72";
     el.appendChild(d);
   }
 
-  for (const [target, label] of buttons) {
-    el.appendChild(action(target, label));
-  }
-
+  for (const [target, label] of buttons) el.appendChild(action(target, label));
   grid.appendChild(el);
 };
 
-const indiaDate = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-const today = indiaDate();
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 const addDays = (ymd, n) => {
   const d = new Date(ymd + "T00:00:00+05:30");
   d.setDate(d.getDate() + n);
@@ -112,330 +146,752 @@ const niceDate = value => {
   const key = dateKey(value);
   if (!key) return "—";
   return new Date(key + "T00:00:00+05:30").toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    timeZone: "Asia/Kolkata"
+    day: "numeric", month: "short", timeZone: "Asia/Kolkata"
   });
 };
 
 const cycles = dv.pages('"00_Strategy/Cycles"')
   .where(p => p.type === "study-cycle" && p.status === "active");
-
 const cycle = cycles.length ? cycles.sort(p => dateKey(p.test_date), "asc")[0] : null;
 
-const tasks = dv.pages('"00_Strategy/Tasks"')
-  .where(p => p.status !== "done" && (p.tags?.includes("task") || p.file?.tags?.includes("#task")));
-
-const todayTasks = tasks.where(p => {
-  const scheduled = dateKey(p.scheduled);
-  const due = dateKey(p.due);
-  return (scheduled && scheduled <= today) || (due && due <= today);
-});
-
-const overdueTasks = tasks.where(p => {
-  const due = dateKey(p.due);
-  return due && due < today;
-});
-
-const revisionPages = dv.pages()
-  .where(p => p.type === "curriculum" && p.next_revision);
-
-const revisionDue = revisionPages.where(p => {
+const curriculumPages = dv.pages('"00_Strategy/Curriculum"')
+  .where(p => p.type === "curriculum");
+const revisionDue = curriculumPages.where(p => {
+  if (!p.next_revision) return false;
   const next = dateKey(p.next_revision);
   return next && next <= addDays(today, 14);
 });
+const weakPages = curriculumPages.where(p => p.confidence === "weak");
+const weakBySubj = {};
+for (const p of weakPages) {
+  const s = String(p.subject ?? "Other");
+  weakBySubj[s] = (weakBySubj[s] ?? 0) + 1;
+}
+const weakSummary = Object.entries(weakBySubj).map(([s, c]) => `${s} (${c})`).join(", ");
 
-const firstPass = dv.pages()
-  .where(p => p.type === "curriculum" && p.coverage === "first-pass-complete").length;
+const curriculumTotal = curriculumPages.length;
+const revised = curriculumPages.where(p => Number(p.revision_count ?? 0) > 0).length;
+const revPct = curriculumTotal ? Math.round(revised / curriculumTotal * 100) : 0;
 
-const curriculumTotal = dv.pages()
-  .where(p => p.type === "curriculum").length;
+const subjectOrder = [
+  "Anatomy", "Physiology", "Biochemistry", "Pathology", "Pharmacology",
+  "Microbiology", "Forensic Medicine", "Community Medicine",
+  "Medicine", "Surgery", "Pediatrics", "OBG", "Orthopaedics", "Dermatology",
+  "Psychiatry", "Radiology", "Anesthesia", "ENT", "Ophthalmology"
+];
+const normalize = name => {
+  const k = String(name ?? "").trim().toLowerCase();
+  if (k === "orthopedics") return "orthopaedics";
+  if (k === "forensics") return "forensic medicine";
+  if (k === "psm") return "community medicine";
+  if (k === "paediatrics") return "pediatrics";
+  if (k === "anaesthesia") return "anesthesia";
+  if (k === "obgyn") return "obg";
+  return k;
+};
 
-const revised = dv.pages()
-  .where(p => p.type === "curriculum" && Number(p.revision_count ?? 0) > 0).length;
+const unitsByNorm = new Map();
+const extraSubjects = [];
+for (const p of curriculumPages) {
+  if (!p.subject) continue;
+  const n = normalize(p.subject);
+  if (!unitsByNorm.has(n)) {
+    unitsByNorm.set(n, []);
+    if (!subjectOrder.map(normalize).includes(n)) extraSubjects.push(String(p.subject));
+  }
+  unitsByNorm.get(n).push(p);
+}
 
+const recentRaw = (await dv.io.load("00_Strategy/Curriculum/Recent subject coverage.md")) ?? "";
+const recentClean = recentRaw.replace(/^---[\s\S]*?---\s*/, "").replace(/\r\n/g, "\n");
+const selfByNorm = new Map();
+for (const part of recentClean.split(/^##\s+/m).slice(1)) {
+  const nl = part.indexOf("\n");
+  const rawHeading = (nl >= 0 ? part.slice(0, nl) : part).trim();
+  const body = (nl >= 0 ? part.slice(nl + 1) : "").trim();
+  if (!rawHeading) continue;
+  const n = normalize(rawHeading);
+  let total = 0, sum = 0;
+  for (const seg of body.split(/(?<=\.)\s+|\n+/)) {
+    const colon = seg.indexOf(":");
+    if (colon < 0) continue;
+    const lhs = seg.slice(0, colon).trim();
+    const rhs = seg.slice(colon + 1).trim();
+    if (/\bnot\s+rated\b/i.test(rhs)) continue;
+    let score = null;
+    if (/\bnot\s+(yet|covered)\b|\bunsure\b/i.test(rhs)) score = 0;
+    else if (/\bmostly\s+partial\b/i.test(rhs)) score = 0.6;
+    else if (/\bpartial\b/i.test(rhs)) score = 0.5;
+    else if (/\b(most|mostly|substantial|covered)\b/i.test(rhs)) score = 1;
+    if (score === null) continue;
+    let count = 1;
+    if (lhs.includes(",")) {
+      const parts = lhs.split(",").map(s => s.trim()).filter(Boolean);
+      const last = parts.pop() ?? "";
+      const lastParts = last.split(/\s+and\s+/i).map(s => s.trim()).filter(Boolean);
+      count = parts.length + lastParts.length;
+    }
+    total += count;
+    sum += count * score;
+  }
+  const pct = total > 0
+    ? Math.round((sum / total) * 100)
+    : (/\bpartial\b/i.test(body) ? 50 : (/\b(covered|most)\b/i.test(body) ? 80 : 0));
+  selfByNorm.set(n, { pct });
+}
+
+const schedRaw = (await dv.io.load("00_Strategy/Cycles/Upcoming Schedule.md")) ?? "";
+const schedClean = schedRaw.replace(/^---[\s\S]*?---\s*/, "").replace(/\r\n/g, "\n");
+const matchTndSubject = title => {
+  const t = String(title ?? "").toLowerCase();
+  if (/\bpathology\b/.test(t)) return "pathology";
+  if (/\bbiochem/.test(t)) return "biochemistry";
+  if (/\bsurgery\b/.test(t)) return "surgery";
+  if (/\bmicro/.test(t)) return "microbiology";
+  if (/\bpsm\b|\bcommunity\b/.test(t)) return "community medicine";
+  if (/\banaesth|\banesth/.test(t)) return "anesthesia";
+  if (/\bradiology\b/.test(t)) return "radiology";
+  if (/\bmedicine\b/.test(t)) return "medicine";
+  if (/\bobs|\bgyn|\bobg\b/.test(t)) return "obg";
+  if (/\banatomy\b/.test(t)) return "anatomy";
+  if (/\bpsych/.test(t)) return "psychiatry";
+  if (/\bpharma/.test(t)) return "pharmacology";
+  if (/\bpediat|\bpeds\b/.test(t)) return "pediatrics";
+  if (/\bforensic|\bfmt\b/.test(t)) return "forensic medicine";
+  if (/\bortho/.test(t)) return "orthopaedics";
+  if (/\bderm|\bskin\b/.test(t)) return "dermatology";
+  if (/\bent\b/.test(t)) return "ent";
+  if (/\bophth|\beye\b/.test(t)) return "ophthalmology";
+  if (/\bphysio/.test(t)) return "physiology";
+  return null;
+};
+const schedRows = schedClean.split("\n")
+  .filter(l => l.trim().startsWith("|")).slice(2)
+  .map(l => l.split("|").slice(1, -1).map(c => c.trim()))
+  .filter(c => c.length >= 4 && /^\d{4}-\d{2}-\d{2}$/.test(c[0]))
+  .map(([start, end, event]) => ({ start, end: end || start, subj: matchTndSubject(event) }))
+  .filter(r => r.subj);
+const hasSchedule = schedRows.length > 0;
+const upcomingNorms = new Set();
+let maxEnd = "";
+for (const r of schedRows) {
+  if (r.end >= today) {
+    upcomingNorms.add(r.subj);
+    if (r.end > maxEnd) maxEnd = r.end;
+  }
+}
+
+const allSubjects = [...subjectOrder, ...extraSubjects];
+let sumPct = 0, pastSumPct = 0, selfUsed = 0;
+for (const subj of allSubjects) {
+  const n = normalize(subj);
+  let pct = 0;
+  if (unitsByNorm.has(n)) {
+    const list = unitsByNorm.get(n);
+    const fp = list.filter(p => p.coverage === "first-pass-complete").length;
+    pct = list.length ? Math.round(fp / list.length * 100) : 0;
+  } else if (selfByNorm.has(n)) {
+    pct = selfByNorm.get(n).pct;
+    selfUsed++;
+  }
+  sumPct += pct;
+  if (hasSchedule && !upcomingNorms.has(n)) pastSumPct += pct;
+}
+const wholePct = allSubjects.length ? Math.round(sumPct / allSubjects.length) : 0;
+const isEst = selfUsed > 0;
+
+// Card 1: Active cycle
 if (cycle) {
   const start = dateKey(cycle.cycle_start);
   const test = dateKey(cycle.test_date);
   const prepEnd = addDays(test, -1);
   const prepDays = Math.max(1, diffDays(start, prepEnd) + 1);
-  const rawDay = diffDays(start, today) + 1;
-  const cycleDay = Math.min(Math.max(rawDay, 1), prepDays);
-  const cycleTasks = tasks.where(p => p.cycle === cycle.file.name);
-  const checklist = cycleTasks.flatMap(p => p.file.tasks ?? []);
-  const checked = checklist.filter(t => t.checked).length;
-  const taskPct = checklist.length ? Math.round(checked / checklist.length * 100) : 0;
-
+  const cycleDay = Math.min(Math.max(diffDays(start, today) + 1, 1), prepDays);
   card({
     tone: "#3b82f6",
     kicker: "Active cycle",
     value: String(cycle.subject ?? cycle.file.name),
-    meta: `${niceDate(start)} → ${niceDate(prepEnd)} · Test ${niceDate(test)}`,
-    detail: `Day ${cycleDay} / ${prepDays} · Cycle checklist ${taskPct}% complete`,
+    bars: [barEl("Prep", Math.round(cycleDay / prepDays * 100), "#3b82f6", `Day ${cycleDay}/${prepDays}`)],
+    detail: `${niceDate(start)}–${niceDate(prepEnd)} · Test ${niceDate(test)}`,
     buttons: [[`00_Strategy/Cycles/${cycle.file.name}.md`, "Open cycle"]]
   });
 } else {
   card({
     tone: "#8b5cf6",
     kicker: "Active cycle",
-    value: "No active cycle",
-    meta: "Create a cycle before the next subject test.",
-    detail: "The dashboard will pick it up automatically once status is set to active.",
-    buttons: [["00_Strategy/Templates/01 Study Cycle.md", "Create cycle"]]
+    value: "None",
+    buttons: [["00_Strategy/Templates/01 Study Cycle.md", "New Cycle"]]
   });
 }
 
-const todayChecklist = todayTasks.flatMap(p => p.file.tasks ?? []);
-const todayChecked = todayChecklist.filter(t => t.checked).length;
-card({
-  tone: "#10b981",
-  kicker: "Today",
-  value: `${todayTasks.length} open task${todayTasks.length === 1 ? "" : "s"}`,
-  meta: todayChecklist.length ? `${todayChecked} / ${todayChecklist.length} checklist items complete` : "No checklist items detected",
-  detail: todayTasks.length ? "Keep the execution loop simple: consume → retrieve → test → repair." : "Nothing scheduled or due today.",
-  buttons: [["00_Strategy/Views/today-tasks.base", "Open today's work"]]
-});
+// Card 2: Whole syllabus · Pace
+if (hasSchedule) {
+  const pastCount = allSubjects.length - upcomingNorms.size;
+  const targetPct = allSubjects.length ? Math.round(pastCount / allSubjects.length * 100) : 0;
+  const deltaPct = wholePct - targetPct;
+  const sign = deltaPct > 0 ? "+" : "";
+  const actualSubj = (sumPct / 100).toFixed(1);
+  const lagSubj = ((pastCount * 100 - sumPct) / 100).toFixed(1);
+  const pastBacklog = ((pastCount * 100 - pastSumPct) / 100).toFixed(1);
+  const deadlineMatch = schedRaw.match(/syllabus_deadline:\s*(\d{4}-\d{2}-\d{2})/)?.[1] ?? "";
+  const deadline = deadlineMatch || maxEnd;
+  const daysLeft = deadline ? Math.max(0, diffDays(today, deadline)) : 0;
+  const remSubj = Math.max(0, allSubjects.length - sumPct / 100);
+  const daysPerSubj = (daysLeft > 0 && remSubj > 0) ? (daysLeft / remSubj).toFixed(1) : "—";
+  const paceTone = deltaPct <= -15 ? "#ef4444" : (deltaPct < 0 ? "#f59e0b" : "#10b981");
 
-const attentionText = [];
-if (overdueTasks.length) attentionText.push(`${overdueTasks.length} overdue task${overdueTasks.length === 1 ? "" : "s"}`);
-if (revisionDue.length) attentionText.push(`${revisionDue.length} revision${revisionDue.length === 1 ? "" : "s"} due within 14 days`);
-const attention = attentionText.length ? attentionText.join(" · ") : "No immediate items need attention";
-card({
-  tone: attentionText.length ? "#f59e0b" : "#10b981",
-  kicker: "Attention",
-  value: attentionText.length ? "Check the queue" : "All clear",
-  meta: attention,
-  detail: "This is intentionally limited to overdue work and near-term revision pressure."
-});
+  card({
+    tone: paceTone,
+    kicker: "Whole syllabus · Pace",
+    value: `${isEst ? "~" : ""}${wholePct}% vs ${targetPct}% (${sign}${deltaPct}%)`,
+    bars: [
+      barEl("Actual", wholePct, "#8b5cf6", `${isEst ? "~" : ""}${wholePct}% (${actualSubj}/${allSubjects.length})`, isEst),
+      barEl("Target", targetPct, "#64748b", `${targetPct}% (${pastCount}/${allSubjects.length})`, false)
+    ],
+    detail: `${deltaPct < 0 ? `Lag ${lagSubj} subj (${pastBacklog} past)` : `On pace (${pastBacklog} past)`} · Deadline ${deadline ? `${niceDate(deadline)} (${daysLeft}d · ${daysPerSubj}d/subj)` : "—"}`,
+    buttons: [
+      ["00_Strategy/Curriculum/Recent subject coverage.md", "Self-report"],
+      ["00_Strategy/Cycles/Upcoming Schedule.md", "Deadline"]
+    ]
+  });
+} else {
+  card({
+    tone: "#8b5cf6",
+    kicker: "Whole syllabus",
+    value: `${isEst ? "~" : ""}${wholePct}%`,
+    bars: [barEl("Done", wholePct, "#8b5cf6", `${(sumPct / 100).toFixed(1)}/${allSubjects.length}`, isEst)],
+    buttons: [["00_Strategy/Curriculum/Recent subject coverage.md", "Self-report"]]
+  });
+}
 
-const progressText = curriculumTotal
-  ? `${firstPass} / ${curriculumTotal} first-pass complete · ${revised} revised`
-  : "No curriculum units tracked yet";
+// Card 3: Revision & Weak
 card({
-  tone: "#8b5cf6",
-  kicker: "Syllabus",
-  value: curriculumTotal ? `${Math.round(firstPass / curriculumTotal * 100)}% first pass` : "Ready to start",
-  meta: progressText,
-  detail: "Coverage is independent of the current test cycle."
+  tone: (revisionDue.length > 0 || weakPages.length > 0) ? "#f59e0b" : "#10b981",
+  kicker: "Revision & Weak",
+  value: `${revisionDue.length} due · ${weakPages.length} weak`,
+  bars: [barEl("Revised", revPct, "#10b981", `${revised}/${curriculumTotal}`)],
+  detail: `14d due: ${revisionDue.length}${weakSummary ? ` · Weak: ${weakSummary}` : ""}`
 });
 
 const quick = document.createElement("div");
 quick.style.display = "flex";
 quick.style.flexWrap = "wrap";
 quick.style.gap = "8px";
-quick.style.padding = "2px 0 4px";
 [
-  ["00_Strategy/Templates/01 Study Cycle.md", "New Study Cycle"],
+  ["00_Strategy/Templates/01 Study Cycle.md", "New Cycle"],
   ["00_Strategy/Templates/02 Test Review.md", "Test Review"],
-  ["00_Strategy/Templates/05 Daily Study Plan.md", "Daily Study Plan"],
-  ["00_Strategy/Templates/06 Revision Session.md", "Revision Session"],
+  ["00_Strategy/Templates/05 Daily Study Plan.md", "Daily Plan"],
+  ["00_Strategy/Templates/06 Revision Session.md", "Revision"],
+  ["00_Strategy/Curriculum/Subject Dashboards.md", "Dashboards"],
 ].forEach(([target, label]) => quick.appendChild(action(target, label)));
-
-const quickLabel = document.createElement("div");
-quickLabel.textContent = "Quick actions";
-quickLabel.style.fontWeight = "700";
-quickLabel.style.fontSize = "0.85em";
-quickLabel.style.opacity = "0.75";
-root.appendChild(quickLabel);
 root.appendChild(quick);
 ~~~
 
 ---
 
-## Current Week — Ophthalmology
-
-~~~dataviewjs
-const cycles = dv.pages('"00_Strategy/Cycles"')
-  .where(p => p.type === "study-cycle" && p.status === "active" && p.subject === "Ophthalmology");
-
-if (cycles.length === 0) {
-  dv.paragraph("No active Ophthalmology cycle found.");
-} else {
-  const cycle = cycles.sort(p => p.cycle_start, "desc")[0];
-
-  dv.header(3, "Deadline");
-  dv.paragraph("Finish the core Ophthalmology syllabus by Friday, 9 Oct. Saturday, 10 Oct is buffer/test/review time.");
-
-  dv.header(3, "Goals");
-  dv.list([
-    "Complete the core Ophthalmology notes",
-    "Do daily PYQs / incorrects",
-    "Use active recall for classifications, signs, investigations, and management",
-    "Consolidate image-based diagnoses and classic associations",
-    "Repair only gaps exposed by retrieval/PYQs",
-    "Finish a rapid whole-subject recall pass by Friday"
-  ]);
-
-  dv.paragraph("[[00_Strategy/Cycles/2026-10-05 Ophthalmology|Open Ophthalmology cycle]]");
-}
-~~~
-
-## Active Cycle Data
+## Active Cycle
 
 ![[Views/active-cycles.base]]
 
+~~~dataviewjs
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+const dateKey = value => {
+  if (!value) return "";
+  if (typeof value === "string") return value.slice(0, 10);
+  if (value.toISODate) return value.toISODate();
+  return String(value).slice(0, 10);
+};
+const months = { jan:"01", feb:"02", mar:"03", apr:"04", may:"05", jun:"06", jul:"07", aug:"08", sep:"09", oct:"10", nov:"11", dec:"12" };
+const parseSpan = (label, year) => {
+  const m = label.match(/^(\d{1,2})(?:[–-](\d{1,2}))?\s+([A-Za-z]{3})$/);
+  if (!m) return null;
+  const mm = months[m[3].toLowerCase()];
+  if (!mm) return null;
+  const s = `${year}-${mm}-${m[1].padStart(2, "0")}`;
+  const e = `${year}-${mm}-${(m[2] ?? m[1]).padStart(2, "0")}`;
+  return { s, e };
+};
+
+const active = dv.pages('"00_Strategy/Cycles"')
+  .where(p => p.type === "study-cycle" && p.status === "active")
+  .sort(p => dateKey(p.test_date), "asc");
+
+if (active.length) {
+  const c = active[0];
+  const cycleYear = (dateKey(c.cycle_start) || today).slice(0, 4);
+  const testDate = dateKey(c.test_date);
+  const raw = (await dv.io.load(c.file.path)) ?? "";
+  const clean = raw.replace(/^---[\s\S]*?---\s*/, "").replace(/\r\n/g, "\n");
+  const parts = clean.split(/^##\s+/m);
+
+  const schedPart = parts.slice(1).find(part =>
+    /^(test schedule|five-day syllabus|syllabus for this cycle|cycle goals)/i.test(part.split("\n")[0].trim())
+  );
+  if (schedPart) {
+    const body = schedPart.slice(schedPart.indexOf("\n") + 1).trim();
+    const chunks = body
+      .split(/\n+/)
+      .flatMap(line => line.split(/;\s*(?=\d{1,2}(?:[–-]\d{1,2})?\s+[A-Za-z]{3}\b)/))
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const rows = [];
+    for (const chunk of chunks) {
+      const m = chunk.match(/^(\d{1,2}(?:[–-]\d{1,2})?\s+[A-Za-z]{3})\s*[—–-]\s*(.+)$/);
+      if (!m) continue;
+      const dateLabel = m[1].trim();
+      const focus = m[2].trim().replace(/\.$/, "");
+      const span = parseSpan(dateLabel, cycleYear);
+      let status = "○";
+      if (span) {
+        if (testDate && span.s <= testDate && span.e >= testDate) status = "★ Test";
+        else if (span.s <= today && span.e >= today) status = "▶ Today";
+        else if (span.e < today) status = "✓";
+      }
+      rows.push([dateLabel, focus, status]);
+    }
+    if (rows.length) dv.table(["Date", "Focus", "Status"], rows);
+    else if (body) dv.paragraph(body);
+  }
+  dv.paragraph(dv.fileLink(c.file.path, false, "Open cycle →"));
+}
+~~~
+
 ---
 
-## Today
-
-![[Views/today-tasks.base]]
-
----
-
-## Revision Queue
-
-![[Views/revision-queue.base]]
-
----
-
-## Syllabus Progress
-
-> This is independent of the current test cycle. Overlap counts: studying a Medicine topic during a Pharmacology cycle can still move Medicine forward.
+## Upcoming Schedule
 
 ~~~dataviewjs
-const pages = dv.pages().where(p => p.type === "curriculum");
-const subjectOrder = [
-  "Anatomy","Physiology","Biochemistry","Pathology","Pharmacology",
-  "Microbiology","Forensic Medicine","Forensics","Community Medicine","PSM",
-  "Medicine","Surgery","Pediatrics","OBG","Orthopedics","Dermatology",
-  "Psychiatry","Radiology","Anesthesia","ENT","Ophthalmology"
-];
+const path = "00_Strategy/Cycles/Upcoming Schedule.md";
+const raw = (await dv.io.load(path)) ?? "";
+const syncDate = raw.match(/synced_date:\s*(\d{4}-\d{2}-\d{2})/)?.[1] ?? "";
+const deadline = raw.match(/syllabus_deadline:\s*(\d{4}-\d{2}-\d{2})/)?.[1] ?? "";
+const clean = raw.replace(/^---[\s\S]*?---\s*/, "").replace(/\r\n/g, "\n");
 
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+const diffDays = (a, b) => Math.round(
+  (new Date(b + "T00:00:00+05:30") - new Date(a + "T00:00:00+05:30")) / 86400000
+);
+const niceDate = ymd => new Date(ymd + "T00:00:00+05:30").toLocaleDateString("en-IN", {
+  day: "numeric", month: "short", timeZone: "Asia/Kolkata"
+});
+const fmtRange = (s, e) => {
+  if (s === e) return niceDate(s);
+  if (s.slice(0, 7) === e.slice(0, 7)) return `${Number(s.slice(8, 10))}–${niceDate(e)}`;
+  return `${niceDate(s)}–${niceDate(e)}`;
+};
+const flagBadge = (event, source, notes) => {
+  if (/unverified/i.test(source)) return /overlap/i.test(notes) ? "Unverified · Overlap" : "Unverified";
+  if (/active/i.test(notes)) return "Active · 9–7";
+  if (/pt 1/i.test(notes)) return "Pt 2 (Pt 1: 28 Nov)";
+  if (/overlap/i.test(notes)) return "PSM overlap?";
+  if (/7d|7 days/i.test(notes)) return "7d window";
+  if (/9 am/i.test(notes)) return "9 AM–7 PM";
+  return notes || "—";
+};
+
+const rows = clean.split("\n")
+  .filter(l => l.trim().startsWith("|")).slice(2)
+  .map(l => l.split("|").slice(1, -1).map(c => c.trim()))
+  .filter(c => c.length >= 4 && /^\d{4}-\d{2}-\d{2}$/.test(c[0]))
+  .map(([start, end, event, source, notes = ""]) => ({ start, end: end || start, event, source, notes }))
+  .filter(r => r.end >= today);
+
+if (!rows.length) {
+  dv.paragraph("No upcoming events.");
+} else {
+  dv.table(
+    ["In", "Date", "Event", "Flag"],
+    rows.map(r => [
+      r.start <= today ? "Now" : `${diffDays(today, r.start)}d`,
+      fmtRange(r.start, r.end),
+      r.event,
+      flagBadge(r.event, r.source, r.notes)
+    ])
+  );
+  dv.paragraph(`Deadline ${deadline ? `${niceDate(deadline)} (${diffDays(today, deadline)}d)` : "—"} · Synced ${syncDate ? niceDate(syncDate) : "—"} · ${dv.fileLink(path, false, "Edit →")}`);
+}
+~~~
+
+---
+
+## Tracked subject progress
+
+> `█` units · `▓` est · `░` left · `C/N` Canonical / 00_Notes · `?` unverified cal · `Past` T&D passed
+
+~~~dataviewjs
+const subjectOrder = [
+  "Anatomy", "Physiology", "Biochemistry", "Pathology", "Pharmacology",
+  "Microbiology", "Forensic Medicine", "Community Medicine",
+  "Medicine", "Surgery", "Pediatrics", "OBG", "Orthopaedics", "Dermatology",
+  "Psychiatry", "Radiology", "Anesthesia", "ENT", "Ophthalmology"
+];
+const normalize = name => {
+  const k = String(name ?? "").trim().toLowerCase();
+  if (k === "orthopedics") return "orthopaedics";
+  if (k === "forensics") return "forensic medicine";
+  if (k === "psm") return "community medicine";
+  if (k === "paediatrics") return "pediatrics";
+  if (k === "anaesthesia") return "anesthesia";
+  if (k === "obgyn") return "obg";
+  return k;
+};
 const subjectDashboards = {
   "Pharmacology": "00_Strategy/Curriculum/Pharmacology Dashboard.md",
   "Forensic Medicine": "00_Strategy/Curriculum/Forensic Medicine Dashboard.md",
   "Pediatrics": "00_Strategy/Curriculum/Pediatrics Dashboard.md",
   "Ophthalmology": "00_Strategy/Curriculum/Ophthalmology Dashboard.md"
 };
+const bar = (pct, fill = "█") => {
+  const n = Math.max(0, Math.min(10, Math.round(pct / 10)));
+  return fill.repeat(n) + "░".repeat(10 - n);
+};
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+const addDays = (ymd, n) => {
+  const d = new Date(ymd + "T00:00:00+05:30");
+  d.setDate(d.getDate() + n);
+  return d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+};
+const diffDays = (a, b) => Math.round(
+  (new Date(b + "T00:00:00+05:30") - new Date(a + "T00:00:00+05:30")) / 86400000
+);
+const dateKey = value => {
+  if (!value) return "";
+  if (typeof value === "string") return value.slice(0, 10);
+  if (value.toISODate) return value.toISODate();
+  return String(value).slice(0, 10);
+};
+const monthShort = ymd => new Date(ymd + "T00:00:00+05:30").toLocaleDateString("en-IN", {
+  month: "short", timeZone: "Asia/Kolkata"
+});
+const dayNum = ymd => Number(ymd.slice(8, 10));
+const fmtRange = (s, e) => {
+  if (s === e) return `${dayNum(s)} ${monthShort(s)}`;
+  if (s.slice(0, 7) === e.slice(0, 7)) return `${dayNum(s)}–${dayNum(e)} ${monthShort(s)}`;
+  return `${dayNum(s)} ${monthShort(s)}–${dayNum(e)} ${monthShort(e)}`;
+};
 
-if (pages.length === 0) {
-  dv.paragraph("No curriculum units have been created yet. Start with: [[Templates/03 Curriculum Unit]].");
-} else {
-  const subjects = [...new Set(pages.map(p => p.subject).filter(Boolean))];
-  subjects.sort((a,b) => {
-    const ai = subjectOrder.indexOf(a), bi = subjectOrder.indexOf(b);
-    return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
-  });
-
-  const rows = subjects.map(subject => {
-    const units = pages.where(p => p.subject === subject);
-    const total = units.length;
-    const firstPass = units.where(p => p.coverage === "first-pass-complete").length;
-    const revised = units.where(p => Number(p.revision_count ?? 0) > 0).length;
-    const firstPct = total ? Math.round(firstPass / total * 100) : 0;
-    const revPct = total ? Math.round(revised / total * 100) : 0;
-    const bar = pct => "█".repeat(Math.round(pct / 10)) + "░".repeat(10 - Math.round(pct / 10));
-    const subjectCell = subjectDashboards[subject]
-      ? dv.fileLink(subjectDashboards[subject], false, subject)
-      : subject;
-    return [subjectCell, bar(firstPct) + " " + firstPct + "%", bar(revPct) + " " + revPct + "%", total];
-  });
-
-  dv.table(["Subject","First pass","Revision","Units"], rows);
+// 1. Unit-tracked curriculum
+const unitPages = dv.pages('"00_Strategy/Curriculum"').where(p => p.type === "curriculum");
+const unitsByNorm = new Map();
+const extraSubjects = [];
+for (const p of unitPages) {
+  if (!p.subject) continue;
+  const n = normalize(p.subject);
+  if (!unitsByNorm.has(n)) {
+    unitsByNorm.set(n, []);
+    if (!subjectOrder.map(normalize).includes(n)) extraSubjects.push(String(p.subject));
+  }
+  unitsByNorm.get(n).push(p);
 }
+
+// 2. Self-reported coverage
+const selfPath = "00_Strategy/Curriculum/Recent subject coverage.md";
+const selfRaw = (await dv.io.load(selfPath)) ?? "";
+const selfClean = selfRaw.replace(/^---[\s\S]*?---\s*/, "").replace(/\r\n/g, "\n");
+const selfByNorm = new Map();
+for (const part of selfClean.split(/^##\s+/m).slice(1)) {
+  const nl = part.indexOf("\n");
+  const rawHeading = (nl >= 0 ? part.slice(0, nl) : part).trim();
+  const body = (nl >= 0 ? part.slice(nl + 1) : "").trim();
+  if (!rawHeading) continue;
+  const n = normalize(rawHeading);
+  let total = 0, sum = 0, full = 0;
+  for (const seg of body.split(/(?<=\.)\s+|\n+/)) {
+    const colon = seg.indexOf(":");
+    if (colon < 0) continue;
+    const lhs = seg.slice(0, colon).trim();
+    const rhs = seg.slice(colon + 1).trim();
+    if (/\bnot\s+rated\b/i.test(rhs)) continue;
+    let score = null;
+    if (/\bnot\s+(yet|covered)\b|\bunsure\b/i.test(rhs)) score = 0;
+    else if (/\bmostly\s+partial\b/i.test(rhs)) score = 0.6;
+    else if (/\bpartial\b/i.test(rhs)) score = 0.5;
+    else if (/\b(most|mostly|substantial|covered)\b/i.test(rhs)) score = 1;
+    if (score === null) continue;
+    let count = 1;
+    if (lhs.includes(",")) {
+      const parts = lhs.split(",").map(s => s.trim()).filter(Boolean);
+      const last = parts.pop() ?? "";
+      const lastParts = last.split(/\s+and\s+/i).map(s => s.trim()).filter(Boolean);
+      count = parts.length + lastParts.length;
+    }
+    total += count;
+    sum += count * score;
+    if (score === 1) full += count;
+  }
+  let pct = 0, leftLabel = "~";
+  if (total > 0) {
+    pct = Math.round((sum / total) * 100);
+    leftLabel = `${total - full} / ${total}`;
+  } else {
+    pct = /\bpartial\b/i.test(body) ? 50 : (/\b(covered|most)\b/i.test(body) ? 80 : 0);
+  }
+  selfByNorm.set(n, { rawHeading, pct, leftLabel });
+}
+
+// 3. Active cycle fallback
+const activeByNorm = new Map();
+for (const c of dv.pages('"00_Strategy/Cycles"').where(p => p.type === "study-cycle" && p.status === "active")) {
+  if (!c.subject) continue;
+  const start = dateKey(c.cycle_start);
+  const test = dateKey(c.test_date);
+  if (!start || !test) continue;
+  const prepEnd = addDays(test, -1);
+  const prepDays = Math.max(1, diffDays(start, prepEnd) + 1);
+  const cycleDay = Math.min(Math.max(diffDays(start, today) + 1, 1), prepDays);
+  activeByNorm.set(normalize(c.subject), { cycleDay, prepDays });
+}
+
+// 4. Live note counts (Canonical / 00_Notes, excl. *.excalidraw.md)
+const isNoteFile = p => {
+  const path = String(p?.file?.path ?? "");
+  return path.endsWith(".md") && !path.endsWith(".excalidraw.md") && !path.endsWith("/AGENTS.md") && path !== "AGENTS.md";
+};
+const canMap = {
+  "Biochemistry": "Biochemistry", "Dermatology": "Dermatology", "Eye": "Ophthalmology",
+  "Orthopaedics": "Orthopaedics", "Radiology Notes": "Radiology", "Surgery": "Surgery"
+};
+const crossCanFolders = ["Endocrinology", "GIT", "Oncology", "Respiratory Sytem"];
+const crossCounts = Object.fromEntries(crossCanFolders.map(f => [f, 0]));
+const canByNorm = new Map();
+for (const p of dv.pages('"Canonical notes"')) {
+  if (!isNoteFile(p)) continue;
+  const top = String(p.file.path).replace(/^Canonical notes\//, "").split("/")[0];
+  if (crossCanFolders.includes(top)) crossCounts[top] += 1;
+  else if (canMap[top]) {
+    const n = normalize(canMap[top]);
+    canByNorm.set(n, (canByNorm.get(n) ?? 0) + 1);
+  }
+}
+
+const notesMap = {
+  "Dermatology_Test_OMR_Integrated": "Dermatology", "ENT": "ENT", "Forensic": "Forensic Medicine",
+  "Ophthalmology": "Ophthalmology", "Orthopaedics": "Orthopaedics", "Pediatrics": "Pediatrics",
+  "Pharmacology": "Pharmacology", "Physiology": "Physiology"
+};
+const notesByNorm = new Map();
+for (const p of dv.pages('"01_Study Material/00_Notes"')) {
+  if (!isNoteFile(p)) continue;
+  const top = String(p.file.path).replace(/^01_Study Material\/00_Notes\//, "").split("/")[0];
+  if (notesMap[top]) {
+    const n = normalize(notesMap[top]);
+    notesByNorm.set(n, (notesByNorm.get(n) ?? 0) + 1);
+  }
+}
+
+// 5. Upcoming & past T&Ds
+const schedRaw = (await dv.io.load("00_Strategy/Cycles/Upcoming Schedule.md")) ?? "";
+const schedClean = schedRaw.replace(/^---[\s\S]*?---\s*/, "").replace(/\r\n/g, "\n");
+const matchTndSubject = title => {
+  const t = String(title ?? "").toLowerCase();
+  if (/\bpathology\b/.test(t)) return "pathology";
+  if (/\bbiochem/.test(t)) return "biochemistry";
+  if (/\bsurgery\b/.test(t)) return "surgery";
+  if (/\bmicro/.test(t)) return "microbiology";
+  if (/\bpsm\b|\bcommunity/.test(t)) return "community medicine";
+  if (/\banaesth|\banesth/.test(t)) return "anesthesia";
+  if (/\bradiology\b/.test(t)) return "radiology";
+  if (/\bmedicine\b/.test(t)) return "medicine";
+  if (/\bobs|\bgyn|\bobg\b/.test(t)) return "obg";
+  if (/\banatomy\b/.test(t)) return "anatomy";
+  if (/\bpsych/.test(t)) return "psychiatry";
+  if (/\bpharma/.test(t)) return "pharmacology";
+  if (/\bpediat|\bpeds\b/.test(t)) return "pediatrics";
+  if (/\bforensic|\bfmt\b/.test(t)) return "forensic medicine";
+  if (/\bortho/.test(t)) return "orthopaedics";
+  if (/\bderm|\bskin\b/.test(t)) return "dermatology";
+  if (/\bent\b/.test(t)) return "ent";
+  if (/\bophth|\beye\b/.test(t)) return "ophthalmology";
+  if (/\bphysio/.test(t)) return "physiology";
+  return null;
+};
+
+const tndByNorm = new Map();
+const pastTndByNorm = new Map();
+let hasSchedRows = false;
+for (const line of schedClean.split("\n").filter(l => l.trim().startsWith("|")).slice(2)) {
+  const cols = line.split("|").slice(1, -1).map(c => c.trim());
+  if (cols.length < 4 || !/^\d{4}-\d{2}-\d{2}$/.test(cols[0])) continue;
+  const [start, endRaw, event, source, notes = ""] = cols;
+  const end = endRaw || start;
+  const n = matchTndSubject(event);
+  if (!n) continue;
+  hasSchedRows = true;
+  if (end < today) {
+    const prev = pastTndByNorm.get(n);
+    if (!prev || end > prev.end) pastTndByNorm.set(n, { start, end });
+    continue;
+  }
+  const workOnly = source.trim().toLowerCase() === "work";
+  const tentative = /tentative|unverified/i.test(event) || /tentative|unverified/i.test(source) || /tentative|unverified/i.test(notes);
+  if (!tndByNorm.has(n)) tndByNorm.set(n, []);
+  tndByNorm.get(n).push({ start, end, workOnly, tentative });
+}
+
+const formatNextTnd = n => {
+  const list = tndByNorm.get(n);
+  if (!list || !list.length) {
+    if (!hasSchedRows) return "—";
+    const past = pastTndByNorm.get(n);
+    return past ? `Past (${fmtRange(past.start, past.end)})` : "Past";
+  }
+  list.sort((a, b) => a.start.localeCompare(b.start));
+  const merged = [];
+  for (const item of list) {
+    const prev = merged[merged.length - 1];
+    if (prev && diffDays(prev.end, item.start) <= 1) {
+      if (item.end > prev.end) prev.end = item.end;
+      prev.workOnly = prev.workOnly || item.workOnly;
+      prev.tentative = prev.tentative || item.tentative;
+    } else merged.push({ ...item });
+  }
+  const first = merged[0];
+  return fmtRange(first.start, first.end) + (first.workOnly ? "*" : "") + (first.tentative ? "?" : "");
+};
+
+// 6. Stacked pace bar above the 19-subject table
+const allSubjects = [...subjectOrder, ...extraSubjects];
+let sumPct = 0;
+const rows = allSubjects.map(subject => {
+  const n = normalize(subject);
+  const self = selfByNorm.get(n);
+  const units = unitsByNorm.get(n);
+  const active = activeByNorm.get(n);
+
+  let subjectCell = subject;
+  if (subjectDashboards[subject]) subjectCell = dv.fileLink(subjectDashboards[subject], false, subject);
+  else if (self) subjectCell = `[[Curriculum/Recent subject coverage#${self.rawHeading}|${subject}]]`;
+
+  let firstPassCol = "░░░░░░░░░░ —";
+  let leftCol = "—";
+  let revisedCol = "—";
+  let pct = 0;
+
+  if (units && units.length) {
+    const total = units.length;
+    const fp = units.filter(p => p.coverage === "first-pass-complete").length;
+    const ip = units.filter(p => p.coverage === "in-progress").length;
+    const rev = units.filter(p => Number(p.revision_count ?? 0) > 0).length;
+    pct = Math.round((fp / total) * 100);
+    const revPct = Math.round((rev / total) * 100);
+    firstPassCol = `${bar(pct, "█")} ${pct}%`;
+    leftCol = `${total - fp} / ${total}` + (ip > 0 ? ` (${ip} IP)` : "");
+    revisedCol = `${bar(revPct, "█")} ${revPct}%`;
+  } else if (self) {
+    pct = self.pct;
+    firstPassCol = `${bar(pct, "▓")} ~${pct}%`;
+    leftCol = self.leftLabel;
+  } else if (active) {
+    firstPassCol = `░░░░░░░░░░ Day ${active.cycleDay}/${active.prepDays}`;
+  }
+  sumPct += pct;
+
+  const cCount = canByNorm.get(n) ?? 0;
+  const nCount = notesByNorm.get(n) ?? 0;
+  const notesCol = (cCount === 0 && nCount === 0) ? "—" : `${cCount} / ${nCount}`;
+  return [subjectCell, firstPassCol, leftCol, revisedCol, notesCol, formatNextTnd(n)];
+});
+
+const wholePct = allSubjects.length ? Math.round(sumPct / allSubjects.length) : 0;
+const pastCount = hasSchedRows ? (allSubjects.length - tndByNorm.size) : 0;
+const targetPct = (hasSchedRows && allSubjects.length) ? Math.round(pastCount / allSubjects.length * 100) : 0;
+const lagPct = Math.max(0, targetPct - wholePct);
+const upcomingPct = Math.max(0, 100 - wholePct - lagPct);
+const doneSubj = (sumPct / 100).toFixed(1);
+const lagSubj = Math.max(0, (pastCount * 100 - sumPct) / 100).toFixed(1);
+const remSubj = hasSchedRows
+  ? Math.max(0, allSubjects.length - pastCount).toFixed(1)
+  : Math.max(0, (upcomingPct / 100) * allSubjects.length).toFixed(1);
+
+const stackWrap = dv.el("div", "");
+stackWrap.style.marginBottom = "10px";
+const stackBar = document.createElement("div");
+stackBar.style.display = "flex";
+stackBar.style.height = "12px";
+stackBar.style.borderRadius = "999px";
+stackBar.style.overflow = "hidden";
+stackBar.style.background = "var(--background-modifier-border)";
+const seg = (pct, bg) => {
+  const el = document.createElement("div");
+  el.style.width = `${pct}%`;
+  el.style.height = "100%";
+  el.style.background = bg;
+  return el;
+};
+stackBar.appendChild(seg(wholePct, "#8b5cf6"));
+if (lagPct > 0) stackBar.appendChild(seg(lagPct, "#ef4444"));
+stackWrap.appendChild(stackBar);
+const stackLegend = document.createElement("div");
+stackLegend.textContent = `Done ~${wholePct}% (${doneSubj}) · Lag ${lagPct}% (${lagSubj}) · Remaining ${upcomingPct}% (${remSubj})`;
+stackLegend.style.fontSize = "0.78em";
+stackLegend.style.fontFamily = "var(--font-monospace)";
+stackLegend.style.marginTop = "4px";
+stackLegend.style.opacity = "0.8";
+stackWrap.appendChild(stackLegend);
+
+dv.table(["Subject", "First pass", "Left", "Revised", "Notes (C/N)", "Next T&D"], rows);
+const crossLine = crossCanFolders.map(f => `${f} (${crossCounts[f]})`).join(" · ");
+dv.paragraph(`**Cross-subject canonical notes:** ${crossLine}`);
 ~~~
 
 ---
 
-## Medicine — System Progress
+## Vault Inventory
 
 ~~~dataviewjs
-const med = dv.pages().where(p => p.type === "curriculum" && p.subject === "Medicine" && p.section);
-if (med.length === 0) {
-  dv.paragraph("No Medicine curriculum units yet. Create units with [[Templates/03 Curriculum Unit]].");
-} else {
-  const sections = [...new Set(med.map(p => p.section))].sort();
-  const rows = sections.map(section => {
-    const units = med.where(p => p.section === section);
-    const total = units.length;
-    const done = units.where(p => p.coverage === "first-pass-complete").length;
-    const pct = total ? Math.round(done / total * 100) : 0;
-    const bar = "█".repeat(Math.round(pct / 10)) + "░".repeat(10 - Math.round(pct / 10));
-    return [section, bar + " " + pct + "%", done + " / " + total];
-  });
-  dv.table(["System","First pass","Coverage"], rows);
+const isNoteFile = p => {
+  const path = String(p?.file?.path ?? "");
+  return path.endsWith(".md") && !path.endsWith(".excalidraw.md") && !path.endsWith("/AGENTS.md") && path !== "AGENTS.md";
+};
+const countStatus = pages => ({
+  total: pages.length,
+  final: pages.filter(p => p.note_status === "final").length,
+  review: pages.filter(p => p.note_status === "needs-review" || p.note_status === "draft").length
+});
+
+const curr = dv.pages('"00_Strategy/Curriculum"').where(p => p.type === "curriculum");
+const currFp = curr.where(p => p.coverage === "first-pass-complete").length;
+const currSubj = new Set(curr.map(p => p.subject).filter(Boolean)).size;
+const currS = countStatus(curr);
+
+const can = [...dv.pages('"Canonical notes"')].filter(isNoteFile);
+const canS = countStatus(can);
+
+const notes = [...dv.pages('"01_Study Material/00_Notes"')].filter(isNoteFile);
+const notesS = countStatus(notes);
+
+const src = dv.pages('"00_Strategy/Sources"').where(p => p.type === "study-source");
+const srcS = countStatus(src);
+
+dv.table(
+  ["Layer", "Items", "Final", "Review / Draft", "Breakdown"],
+  [
+    ["Curriculum", currS.total, currS.final, currS.review, `${currFp} first-pass · ${currSubj} subj`],
+    ["Canonical notes", canS.total, canS.final, canS.review || "—", "6 subj + 4 sys"],
+    ["00_Notes", notesS.total, notesS.final, notesS.review || "—", "8 subj"],
+    ["Source registry", srcS.total, srcS.final, srcS.review, "—"]
+  ]
+);
+
+for (const subj of ["Medicine", "Surgery"]) {
+  const units = curr.where(p => p.subject === subj && p.section);
+  if (!units.length) continue;
+  dv.header(3, `${subj} — Systems`);
+  const sections = [...new Set(units.map(p => p.section))].sort();
+  dv.table(
+    ["System", "First pass", "Coverage"],
+    sections.map(section => {
+      const sUnits = units.where(p => p.section === section);
+      const done = sUnits.where(p => p.coverage === "first-pass-complete").length;
+      const pct = sUnits.length ? Math.round(done / sUnits.length * 100) : 0;
+      const bar = "█".repeat(Math.round(pct / 10)) + "░".repeat(10 - Math.round(pct / 10));
+      return [section, `${bar} ${pct}%`, `${done} / ${sUnits.length}`];
+    })
+  );
 }
 ~~~
 
-[Open full Medicine view →](Views/medicine-systems.base)
-
 ---
 
-## Surgery — System Progress
-
-~~~dataviewjs
-const surg = dv.pages().where(p => p.type === "curriculum" && p.subject === "Surgery" && p.section);
-if (surg.length === 0) {
-  dv.paragraph("No Surgery curriculum units yet. Create units with [[Templates/03 Curriculum Unit]].");
-} else {
-  const sections = [...new Set(surg.map(p => p.section))].sort();
-  const rows = sections.map(section => {
-    const units = surg.where(p => p.section === section);
-    const total = units.length;
-    const done = units.where(p => p.coverage === "first-pass-complete").length;
-    const pct = total ? Math.round(done / total * 100) : 0;
-    const bar = "█".repeat(Math.round(pct / 10)) + "░".repeat(10 - Math.round(pct / 10));
-    return [section, bar + " " + pct + "%", done + " / " + total];
-  });
-  dv.table(["System","First pass","Coverage"], rows);
-}
-~~~
-
-[Open full Surgery view →](Views/surgery-systems.base)
-
----
-
-## Study Notes / Source Status
-
-~~~dataviewjs
-const sources = dv.pages().where(p => p.type === "study-source");
-if (sources.length === 0) {
-  dv.paragraph("No source registry entries yet. Start with [[Templates/04 Study Source]].");
-} else {
-  const statuses = ["draft","needs-review","final","deprecated"];
-  const rows = statuses.map(s => [s, sources.where(p => p.note_status === s).length]);
-  dv.table(["Note status","Count"], rows);
-}
-~~~
-
-[Open source registry →](Views/study-sources.base)
-
----
-
-## Post-Test Review
-
-After every test, create:
-
-[[Templates/02 Test Review]]
-
-Use it to record:
-
-- what I planned vs what I actually completed
-- what I got wrong and why
-- weak areas
-- what should enter the revision queue
-- what should change in the next cycle
-
----
-
-## Weekly / Cycle Check
-
-- [ ] Cycle plan is realistic
-- [ ] Daily tasks reflect the actual syllabus
-- [ ] First-pass coverage is being updated
-- [ ] Cross-subject coverage is being recorded
-- [ ] Test review is completed after the test
-- [ ] Revision dates are assigned
-- [ ] Canonical notes are marked correctly
-
----
-
-## Quick Links
-
-- [[Templates/01 Study Cycle|New Study Cycle]]
-- [[Templates/02 Test Review|Test Review]]
-- [[Templates/03 Curriculum Unit|New Curriculum Unit]]
-- [[Templates/04 Study Source|New Study Source]]
-- [[Templates/05 Daily Study Plan|Daily Study Plan]]
-- [[Templates/06 Revision Session|Revision Session]]
-- [[STUDY OS — README|Study OS Guide]]
+[[Curriculum/Subject Dashboards|Dashboards]] · [[Curriculum/Recent subject coverage|Self-Report]] · [[Cycles/Upcoming Schedule|Schedule]] · [[Views/medicine-systems.base|Medicine]] · [[Views/surgery-systems.base|Surgery]] · [[Views/study-sources.base|Sources]] · [[STUDY OS — README|Guide]]

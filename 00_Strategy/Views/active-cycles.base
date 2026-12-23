@@ -5,6 +5,9 @@ filters:
 views:
   - type: table
     name: Active Cycle
+    filters:
+      and:
+        - file.inFolder("00_Strategy/Cycles")
     order:
       - file.name
       - subject
